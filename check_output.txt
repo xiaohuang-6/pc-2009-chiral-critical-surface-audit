@@ -1,0 +1,33 @@
+PC-2009 VERIFICATION REPORT (partial result)
+claim: partial result
+solves_full_qcd_problem: False
+manifest_files_checked: 21
+archive_shards_checked: 4
+archive_total_rows_audited: 1048576
+bc_at_h0.025: -0.514834042140
+B4_0D_exact: 2.188439615226
+B4_3D_Ising_ref: 1.6044
+V32_ridge_pinned_left: 512/512
+0808.1096_Table2_row2_c2: -3.367148
+0808.1096_Table2_row2_c4_exact: -44.315833
+0808.1096_Table2_row2_c4_paper_minus: -48.457221
+0808.1096_cross_term_delta_plus_2f1t1: 4.141389
+caseA_c2_exact: -1.562500 V4096_implicit: -1.579766
+caseA_c4_exact: 0.732422 V4096_implicit: 0.737258
+PASS T01_archive_results0_sha_tamper
+PASS T02_solve_fixed_gz_sha_tamper
+PASS T03_thm3_cross_term_minus_sign_tamper
+PASS T04_bc_boundary_inside_archive_tamper
+PASS T05_0D_kurtosis_swapped_with_3D_Ising_tamper
+PASS T06_tricritical_kurtosis_not_two_tamper
+PASS T07_V32_pinning_count_tamper
+PASS T08_raw_binder_sign_tamper
+PASS T09_cancellation_k4_error_tamper
+PASS T10_caseB_opening_prefactor_tamper
+PASS T11_mu_over_T_pi2_convention_tamper
+PASS T12_u1a_anomaly_asymptotic_tamper
+PASS T13_overclaim_full_solution_tamper
+PASS T14_solves_full_qcd_flag_tamper
+tamper_tests_passed: 14/14
+VERIFY_STATUS: PASS
+PYC_COUNT=0

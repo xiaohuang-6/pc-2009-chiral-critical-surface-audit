@@ -1,0 +1,9 @@
+Text, documentation, and data in this repository are licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/).
+
+Code (including verify.py, verify.sh, solve_fixed.cpp.gz, and archive/solve.cpp)
+is licensed under the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0), except where upstream archive
+provenance notes apply.
+
+See the OpenRSI-Physics Contributor Terms for pinned archival redistribution.

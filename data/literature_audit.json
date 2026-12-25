@@ -1,0 +1,211 @@
+{
+  "convention_pc2009": "m_c(mu_q)/m_c(0) = 1 + c_2 [mu_q/(pi T_c(mu_q))]^2 + c_4 [mu_q/(pi T_c(mu_q))]^4 + ...",
+  "published_coarse_staggered_Nt4": {
+    "source": "de Forcrand & Philipsen (2008), arXiv:0808.1096 Sec. 5 (Conclusions), also quoted in arXiv:1005.4814 Eq. (eq:c24) and arXiv:0811.3858 Eq. (resu)",
+    "discretization": "unimproved staggered, Nf=3, Nt=4 (a ~ 0.3 fm)",
+    "c2": -3.3,
+    "c2_err": 0.3,
+    "c4": -47.0,
+    "c4_err": 20.0,
+    "c2_mu_over_T_equiv": -0.33435990601971466,
+    "c4_mu_over_T_equiv": -0.48250116597016385,
+    "note_notation_switch": "In arXiv:0808.1096 Eq. (2), coefficients of [mu/(pi T_c)]^{2k} are called c_k (so c_1, c_2), whereas the Conclusions equation labels them c_2, c_4 (matching PC-002009 and arXiv:1005.4814)."
+  },
+  "continuum_conversion_sign_audit": {
+    "finding": "arXiv:0808.1096 Eq. (conv2) and arXiv:0811.3858 Eq. (conv2) print a MINUS sign before the cross term (pi^2/N_t^2)(c_1'/am_0^c) * (1/T_c)(dT_c/dx). Since m_c(mu) = (a*m_c) / a = N_t T_c(mu) (a*m_c), the product m_c(mu)/m_c(0) = f(x)*g(x) has a PLUS cross term +f_1*t_1 in x = [mu/(pi T_c(mu))]^2.",
+    "hep_lat_0607017_note": "arXiv:hep-lat/0607017 Eq. (der2) omits the 1/2! factor and the b_{20}*(c_1')^2 term in c_2' (both fixed in arXiv:0808.1096 Eq. (der2)).",
+    "arXiv_2111_03590_note": "arXiv:2111.03590 Sec. 4.2 Eq. (eq:m_cont) expands in (mu/T)^2 (factor pi^2 relative to PC-002009 at O(mu^2)) and has a prose typo 'c_1 < 1' meaning 'c_1 < 0'.",
+    "arXiv_2401_06130_note": "Founding settled[1] summarizes arXiv:2401.06130 as an FRG analysis; opening the e-print shows it is Pisarski & Rennecke (2024), 'The chiral phase transition and the axial anomaly', an effective-Lagrangian/anomaly analysis citing FRG (Fejos 2022) and conformal bootstrap (Kousvos & Stergiou 2022).",
+    "two_loop_beta_SU3_Nf3": {
+      "b0": 0.056993165798815,
+      "b1": 0.002566495563671084,
+      "beta0": 5.1354,
+      "dlnT_dbeta": 1.3852345094741834,
+      "d2lnT_dbeta2": 0.014980158410643324,
+      "caveat": "Perturbative 2-loop beta function at Nt=4 (a ~ 0.3 fm) is not quantitatively accurate; reproduced solely to audit Eq. (conv2) cross-term sensitivity."
+    },
+    "re_evaluations": [
+      {
+        "label": "Combined Table 2 row 2 (b03 released; highlighted)",
+        "inputs": {
+          "Nt": 4,
+          "am0_c": 0.0259,
+          "b10": 14.9,
+          "b20": -243.8,
+          "b01": 1.6,
+          "b02": 47.4,
+          "b11": 0.0,
+          "c10": 1.97,
+          "c20": -14.5,
+          "c01": -0.736,
+          "c02": 0.84,
+          "c11": 0.0
+        },
+        "c1_prime": -0.10738255033557047,
+        "c2_prime": -2.992532835300665,
+        "f1": -2.557488637529309,
+        "f2": -43.96415048504522,
+        "t1": -0.8096592441452738,
+        "t2": -2.422376670637567,
+        "c2_x": -3.367147881674583,
+        "c4_x_exact": -44.31583283851068,
+        "c4_x_paper_minus_sign": -48.45722147285489,
+        "c4_cross_term_correction_plus_2f1t1": 4.141388634344213,
+        "c4_y_fixed_Tc0": -49.76831765611468,
+        "c2_mu_over_T": -0.341163408870059,
+        "c4_mu_over_T": -0.45494555352170807,
+        "c2_muB_over_piT": -0.374127542408287,
+        "c4_muB_over_piT": -0.5471090473890208
+      },
+      {
+        "label": "Combined Table 2 row 4 (b03=0)",
+        "inputs": {
+          "Nt": 4,
+          "am0_c": 0.0259,
+          "b10": 15.0,
+          "b20": -156.8,
+          "b01": 1.6,
+          "b02": 23.7,
+          "b11": 0.0,
+          "c10": 1.97,
+          "c20": -14.5,
+          "c01": -0.736,
+          "c02": 0.84,
+          "c11": 0.0
+        },
+        "c1_prime": -0.10666666666666667,
+        "c2_prime": -1.4610642962962963,
+        "f1": -2.5404387132791144,
+        "f2": -21.464910871811146,
+        "t1": -0.8084541756117545,
+        "t2": -0.8319684005942942,
+        "c2_x": -3.3488928888908687,
+        "c4_x_exact": -20.243050986769187,
+        "c4_x_paper_minus_sign": -24.350707558041695,
+        "c4_cross_term_correction_plus_2f1t1": 4.107656571272505,
+        "c4_y_fixed_Tc0": -25.657903866169857,
+        "c2_mu_over_T": -0.3393137913938308,
+        "c4_mu_over_T": -0.20781480221084275,
+        "c2_muB_over_piT": -0.3720992098767632,
+        "c4_muB_over_piT": -0.24991420971319986
+      },
+      {
+        "label": "Imag-mu Table 1 row 11 (|a*mu_i|<=0.245)",
+        "inputs": {
+          "Nt": 4,
+          "am0_c": 0.0257,
+          "b10": 14.9,
+          "b20": -254.9,
+          "b01": 0.96,
+          "b02": 11.6,
+          "b11": 0.0,
+          "c10": 1.97,
+          "c20": -14.5,
+          "c01": -0.736,
+          "c02": 0.84,
+          "c11": 0.0
+        },
+        "c1_prime": -0.06442953020134227,
+        "c2_prime": -0.7075079331634193,
+        "f1": -1.5464347637044926,
+        "f2": -10.475088866244286,
+        "t1": -0.737355132134114,
+        "t2": -0.04965406045548948,
+        "c2_x": -2.2837898958386065,
+        "c4_x_exact": -9.384471317171663,
+        "c4_x_paper_minus_sign": -11.66501453622789,
+        "c4_cross_term_correction_plus_2f1t1": 2.280543219056227,
+        "c4_y_fixed_Tc0": -12.752399717996923,
+        "c2_mu_over_T": -0.23139629543677892,
+        "c4_mu_over_T": -0.09634081601167845,
+        "c2_muB_over_piT": -0.2537544328709563,
+        "c4_muB_over_piT": -0.1158576705823662
+      },
+      {
+        "label": "Direct L=8 Table tabder row 2 + b10=14.9",
+        "inputs": {
+          "Nt": 4,
+          "am0_c": 0.0259,
+          "b10": 14.9,
+          "b20": -243.8,
+          "b01": 1.59,
+          "b02": 43.4,
+          "b11": 0.0,
+          "c10": 1.97,
+          "c20": -14.5,
+          "c01": -0.736,
+          "c02": 0.84,
+          "c11": 0.0
+        },
+        "c1_prime": -0.10671140939597316,
+        "c2_prime": -2.7264275295659033,
+        "f1": -2.541504333544751,
+        "f2": -40.05472180035826,
+        "t1": -0.8085294923950994,
+        "t2": -2.1458859061032696,
+        "c2_x": -3.3500338259398506,
+        "c4_x_exact": -40.14572649774064,
+        "c4_x_paper_minus_sign": -44.25548891518241,
+        "c4_cross_term_correction_plus_2f1t1": 4.109762417441766,
+        "c4_y_fixed_Tc0": -45.562928795327764,
+        "c2_mu_over_T": -0.33942939248609505,
+        "c4_mu_over_T": -0.4121353158272162,
+        "c2_muB_over_piT": -0.3722259806599834,
+        "c4_muB_over_piT": -0.4956262530585264
+      }
+    ],
+    "qualitative_impact": "Corrected cross-term shifts c_4 by +4.14 (from -48.46 to -44.32 on Table 2 row 2), ~0.21 sigma inside the published +/-20 uncertainty; coarse Nt=4 staggered conclusion c_4 < 0 is unchanged. Additionally, bare-to-renormalized matching Z_m(g(a(mu)))/Z_m(g(a(0))) enters at higher order and is omitted in the bare conversion.",
+    "exact_source_labels": {
+      "0808.1096_der2": "Sec. 2, source label der2 (corrects hep-lat/0607017)",
+      "0808.1096_conv2": "Sec. 2, source label conv2 (minus sign on cross term)",
+      "0811.3858_conv2": "Sec. 2, source label conv2 (repeats minus sign on cross term)",
+      "0808.1096_Table1": "Sec. 4, source label B4table (row 5 beta_c, row 11 B4)",
+      "0808.1096_Table2": "Sec. 5, source label B4table2 (row 2 b03 released, row 4 b03=0)",
+      "0808.1096_tabder": "Sec. 3, source label tabder (L=8 direct finite-difference row 2)"
+    }
+  },
+  "unimproved_staggered_tricritical_mu_i": {
+    "source": "D'Ambrosio, Fromm, Kaiser, Philipsen (2025/2026), arXiv:2512.15418 Table (am-nf-fit-coeffs-table.tex) and Results Sec. 4",
+    "mu_i_over_T": "0.27*pi (= 0.81*pi/3 ~ 0.8482)",
+    "Nf_tric_by_Nt": [
+      {
+        "Nt": 4,
+        "Nf_tric_mu_i": 1.54,
+        "err_mu_i": 0.15,
+        "Nf_tric_mu_0": 1.719,
+        "err_mu_0": 0.024,
+        "mu0_source": "arXiv:2107.12739 Table tab:mfit",
+        "comparison_to_mu0": "First-order region larger than at mu=0 (consistent with c_2 < 0 on Nt=4)"
+      },
+      {
+        "Nt": 6,
+        "Nf_tric_mu_i": 2.61,
+        "err_mu_i": 0.17,
+        "Nf_tric_mu_0": 2.23,
+        "err_mu_0": 0.08,
+        "mu0_source": "arXiv:2107.12739 Table tab:mfit",
+        "comparison_to_mu0": "First-order region smaller than at mu=0 (cutoff/finite-density sign flip)"
+      },
+      {
+        "Nt": 8,
+        "Nf_tric_mu_i": 3.2,
+        "err_mu_i": 0.5,
+        "Nf_tric_mu_0": null,
+        "err_mu_0": null,
+        "mu0_source": "arXiv:2107.12739 Sec. 4.2 (insufficient data for Nt=8 fit)",
+        "comparison_to_mu0": "First-order region smaller than at mu=0 (exceeds Nf=3 within ~0.4 sigma)"
+      }
+    ],
+    "continuum_implication": "Previously observed first-order regions vanish in tricritical points before the continuum limit at both mu=0 (arXiv:2107.12739) and fixed mu_i = 0.27*pi*T (arXiv:2512.15418), consistent with a second-order chiral transition in the continuum chiral limit (unless new first-order transitions emerge on finer lattices or with chiral fermions)."
+  },
+  "sources_opened": [
+    "https://arxiv.org/abs/1005.4814",
+    "https://arxiv.org/abs/2512.15418",
+    "https://arxiv.org/abs/2111.03590",
+    "https://arxiv.org/abs/2107.12739",
+    "https://arxiv.org/abs/2401.06130",
+    "https://arxiv.org/abs/0808.1096",
+    "https://arxiv.org/abs/0811.3858",
+    "https://arxiv.org/abs/hep-lat/0607017"
+  ]
+}
