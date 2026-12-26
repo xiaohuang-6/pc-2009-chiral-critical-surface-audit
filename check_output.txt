@@ -11,6 +11,7 @@ V32_ridge_pinned_left: 512/512
 0808.1096_Table2_row2_c2: -3.367148
 0808.1096_Table2_row2_c4_exact: -44.315833
 0808.1096_Table2_row2_c4_paper_minus: -48.457221
+0808.1096_Table2_row2_c4_y_exact: -49.768318
 0808.1096_cross_term_delta_plus_2f1t1: 4.141389
 caseA_c2_exact: -1.562500 V4096_implicit: -1.579766
 caseA_c4_exact: 0.732422 V4096_implicit: 0.737258
@@ -28,6 +29,7 @@ PASS T11_mu_over_T_pi2_convention_tamper
 PASS T12_u1a_anomaly_asymptotic_tamper
 PASS T13_overclaim_full_solution_tamper
 PASS T14_solves_full_qcd_flag_tamper
-tamper_tests_passed: 14/14
+PASS T15_thm3_y_variable_t2y_tamper
+tamper_tests_passed: 15/15
 VERIFY_STATUS: PASS
 PYC_COUNT=0

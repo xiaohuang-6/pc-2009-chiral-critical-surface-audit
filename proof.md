@@ -1,9 +1,9 @@
 # Mathematical Proofs and Rigorous Audit — PC-2009 (Partial Result)
 
 > **Scope and honesty notice.** This document does **not** solve the open continuum QCD problem `PC-002009` ("Does a region of first-order thermal chiral transitions at positive $m$ survive near $\mu_q = 0$?", continuum $c_2, c_4$, and leading real-$\mu_q$ opening behavior). It provides:
-> 1. Exact, closed-form theorems for the zero-dimensional (0D) mean-field sextic/cubic Landau reference model actually implemented in the precomputed `PC-2009` archive (extended to include the $U(1)_A$-breaking cubic coupling $c \ge 0$).
+> 1. Exact, closed-form theorems for the zero-dimensional (0D) mean-field sextic/cubic Landau reference model actually implemented in the precomputed `PC-2009` archive (extended to include the $U(1)_A$-breaking cubic coupling $c \ge 0$, building on the known $c = 0$ cusp of Hatta & Ikeda, *Phys. Rev. D* **67**, 014028 (2003), `arXiv:hep-ph/0210284`).
 > 2. A rigorous, reproducible forensic audit of the 4-shard archive (`results_0..3.json`, $4 \times 262{,}144 = 1{,}048{,}576$ rows) and `archive/solve.cpp`.
-> 3. An exact continuum-conversion and convention theorem for lattice QCD critical-mass curvature expansions, uncovering a cross-term sign error in the published conversion formula of `arXiv:0808.1096` (source label `conv2`) and `arXiv:0811.3858` (source label `conv2`) and quantifying its numerical impact using the published $N_t = 4$ staggered-lattice inputs.
+> 3. An exact continuum-conversion and convention audit for lattice QCD critical-mass curvature expansions, distinguishing the $x = [\mu_q/(\pi T_c(\mu_q))]^2$ variable (where `arXiv:0808.1096` and `arXiv:0811.3858` `conv2` carry a minus sign on $f_1 t_1$ instead of $+f_1 t_1$, shifting the two-loop $N_t = 4$ re-evaluation by $+2 f_1 t_1 = +4.14$) from the fixed-$T_c(0)$ variable $y = [\mu_q/(\pi T_c(0))]^2$ (where the printed $f_2 - f_1 t_1 + t_2^{(y)}$ is exact when $t_1, t_2^{(y)}$ are $y$-derivatives).
 >
 > All theorems are derived from explicit assumptions with no empirical fits presented as proofs. Numerical confirmations live in `data/*.json` and are independently checked by `verify.py`.
 
@@ -36,15 +36,15 @@ $$U'(z) = 0, \qquad U''(z) = 0, \qquad U'''(z) = 0, \qquad U''''(z) > 0.$$
    $$\lambda_4(z, c) \equiv \frac{U''''(z)}{4!} = \frac{c}{12 z} + \frac{5}{3} z^2 > 0.$$
    For every $c > 0$ and every $b \in \mathbb{R}$, the cubic equation $10 z^3 + 3 b z - c = 0$ has a unique positive root $z_{\rm CEP}(b, c) > 0$, yielding a unique critical endpoint with $h_{\rm CEP}(b, c) > 0$.
 
-2. **Exact $\mathbb{Z}_2$-symmetric case ($c = 0$):** A positive-field critical endpoint exists if and only if $b < 0$, and is given explicitly by
+2. **Known $\mathbb{Z}_2$-symmetric case ($c = 0$; Hatta & Ikeda, *Phys. Rev. D* **67**, 014028 (2003), `arXiv:hep-ph/0210284`, Eqs. (13)–(15), LaTeX label `sol`):** A positive-field critical endpoint exists if and only if $b < 0$, and is already known from Hatta & Ikeda's sextic Landau potential (`gl`, setting their quartic/sextic/field coefficients $(b, c, m) \to (b, 1, h)$):
    $$z_{\rm CEP}(b) = \sqrt{\frac{3|b|}{10}}, \qquad a_{\rm CEP}(b) = \frac{9}{20} b^2, \qquad h_{\rm CEP}(b) = \frac{6}{25}\sqrt{\frac{3}{10}}\, |b|^{5/2}, \qquad \lambda_4(b) = \frac{|b|}{2}.$$
-   For $b \ge 0$ (and $c = 0$), no critical endpoint exists at $h > 0$; $b = 0, a = 0, h = 0$ is the tricritical point, and for $b > 0$ there is only a smooth crossover for $h \neq 0$ (and a $\mathbb{Z}_2$ critical line at $a = 0, h = 0$).
+   For $b \ge 0$ (and $c = 0$), no critical endpoint exists at $h > 0$; $b = 0, a = 0, h = 0$ is the tricritical point, and for $b > 0$ there is only a smooth crossover for $h \neq 0$ (and a $\mathbb{Z}_2$ critical line at $a = 0, h = 0$). *(What is **new** in Theorem 1 beyond `hep-ph/0210284` is the $c > 0$ cubic $U(1)_A$-breaking parametric cusp surface and uniqueness proof in Part 1, the global strict convexity factorization $U''(z) = (z - z_{\rm CEP})^2[5(z + z_{\rm CEP})^2 + c/z_{\rm CEP}] \ge 0$ for all $c \ge 0$ in Theorem 2's proof, and the $b > 0, c \to 0^+$ anomaly asymptotics in Part 5. Parts 3 and 4 below follow directly by substitution into Hatta & Ikeda's known $c = 0$ cusp.)*
 
-3. **Exact archive-domain exclusion corollary:** At $c = 0$ and $h = 0.025$, the unique root of $h_{\rm CEP}(b) = h$ is
+3. **Archive-domain exclusion corollary (direct substitution into the known $c = 0$ cusp):** At $c = 0$ and $h = 0.025$, the unique root of $h_{\rm CEP}(b) = h$ is
    $$b_c(0.025) = -\left(\frac{25 \cdot 0.025}{6 \sqrt{3/10}}\right)^{2/5} = -0.51483404\ldots$$
    Since every row of the archive satisfies $b \in (-1.05, -0.55) < b_c(0.025)$, we have $h_{\rm CEP}(b) \ge h_{\rm CEP}(-0.55) = 0.02949\ldots > 0.025$ uniformly across all $1{,}048{,}576$ archive rows. Thus **zero** critical endpoints lie inside the archive domain; the entire archive sits strictly inside the $h < h_{\rm CEP}(b)$ first-order coexistence regime.
 
-4. **Exact curvature coefficients ($c = 0$, $b(\xi) = b_0 - b_2 \xi^2 - b_4 \xi^4 + O(\xi^6)$, $\xi = \mu_q/(\pi T_c)$):**
+4. **Curvature coefficients from substitution into the known $c = 0$ cusp ($b(\xi) = b_0 - b_2 \xi^2 - b_4 \xi^4 + O(\xi^6)$, $\xi = \mu_q/(\pi T_c)$):**
    - **Case A ($b_0 < 0$, so $h_c(0) > 0$):** $h_c(\xi)$ is real-analytic near $\xi = 0$, and in the convention $h_c(\xi)/h_c(0) = 1 + c_2 \xi^2 + c_4 \xi^4 + O(\xi^6)$,
      $$c_2 = \frac{5}{2} \frac{b_2}{|b_0|}, \qquad c_4 = \frac{5}{2} \frac{b_4}{|b_0|} + \frac{15}{8} \left(\frac{b_2}{|b_0|}\right)^2.$$
      In particular, if $b_4 = 0$ and $b_2 \neq 0$, then $c_4 > 0$ strictly. Negative $c_4$ requires $b_4 < -\frac{3}{4} b_2^2 / |b_0|$.
@@ -64,7 +64,7 @@ For $z > 0$, $U'''(z) = 0$ is equivalent to $3 b = c/z - 10 z^2$, i.e., $b = (c 
 
 To establish uniqueness for $c > 0$, let $P(z) = 10 z^3 + 3 b z - c$. We have $P(0) = -c < 0$ and $\lim_{z\to+\infty} P(z) = +\infty$. If $b \ge 0$, $P'(z) = 30 z^2 + 3 b > 0$ on $(0, \infty)$, so $P$ is strictly increasing and has a unique positive root. If $b < 0$, $P'(z)$ has a unique positive root $z_* = \sqrt{-b/10}$, so $P$ decreases on $(0, z_*)$ (staying strictly below $P(0) = -c < 0$) and strictly increases on $(z_*, \infty)$, crossing $0$ exactly once in $(z_*, \infty)$.
 
-Setting $c = 0$ gives $b = -\frac{10}{3} z^2$, which admits $z > 0$ iff $b < 0$, with $z = \sqrt{3|b|/10}$, $a = 5 z^4 = \frac{9}{20} b^2$, $h = \frac{8}{3}(3/10)^{5/2}|b|^{5/2} = \frac{6}{25}\sqrt{\frac{3}{10}}|b|^{5/2}$, and $\lambda_4 = \frac{5}{3}\cdot\frac{3|b|}{10} = \frac{|b|}{2}$. Note $h_{\rm CEP}(b)$ is strictly increasing in $|b|$ for $b < 0$, which immediately gives Part 3 upon solving $h_{\rm CEP}(b) = 0.025$.
+Setting $c = 0$ recovers the known cusp of Hatta & Ikeda (`arXiv:hep-ph/0210284`, Eqs. (13)–(15), label `sol`, where $-b_m = 5 \cdot 54^{-1/5} m^{2/5}$ inverts identically to $m = \frac{3\sqrt{6}}{25\sqrt{5}}|b_m|^{5/2} = \frac{6}{25}\sqrt{\frac{3}{10}}|b_m|^{5/2}$): $b = -\frac{10}{3} z^2$ admits $z > 0$ iff $b < 0$, with $z = \sqrt{3|b|/10}$, $a = 5 z^4 = \frac{9}{20} b^2$, $h = \frac{8}{3}(3/10)^{5/2}|b|^{5/2} = \frac{6}{25}\sqrt{\frac{3}{10}}|b|^{5/2}$, and $\lambda_4 = \frac{5}{3}\cdot\frac{3|b|}{10} = \frac{|b|}{2}$. Note $h_{\rm CEP}(b)$ is strictly increasing in $|b|$ for $b < 0$, which immediately gives Part 3 upon solving $h_{\rm CEP}(b) = 0.025$.
 
 For Part 4, let $\alpha = b_2/|b_0|$ and $\beta = b_4/|b_0|$. In Case A, $|b(\xi)| = |b_0|(1 + \alpha \xi^2 + \beta \xi^4 + O(\xi^6))$. The binomial expansion $(1 + u)^{5/2} = 1 + \frac{5}{2} u + \frac{15}{8} u^2 + O(u^3)$ with $u = \alpha \xi^2 + \beta \xi^4 + O(\xi^6)$ gives
 $$\frac{h_c(\xi)}{h_c(0)} = 1 + \frac{5}{2}\alpha \xi^2 + \left(\frac{5}{2}\beta + \frac{15}{8}\alpha^2\right)\xi^4 + O(\xi^6).$$
@@ -113,24 +113,26 @@ By dominated convergence, the standardized moments converge to those of $e^{-u^4
 
 ---
 
-## 4. Theorem 3 — Continuum-Conversion Identity & Cross-Term Sign Audit for `arXiv:0808.1096`
+## 4. Theorem 3 — Continuum-Conversion Identity & Conditional Cross-Term Sign Audit for `arXiv:0808.1096`
 
 **Assumptions.** Consider lattice QCD at fixed temporal extent $N_t$, with critical bare mass expansion
 $$a m_c(a\mu_q) = a m_0^c + c_1' (a\mu_q)^2 + c_2' (a\mu_q)^4 + O((a\mu_q)^6),$$
 defined implicitly by $B_4(am, (a\mu_q)^2) = B_4^c$ along the pseudo-critical coupling $\beta_c(am, a\mu_q)$, where $B_4(am, (a\mu_q)^2) = B_4^c + \sum_{k+l\ge 1} b_{kl} (am - am_0^c)^k (a\mu_q)^{2l}$ is real-analytic near $(am_0^c, 0)$. Assume scale setting $T_c(\mu_q) = [N_t a(\mu_q)]^{-1}$ (bare mass $m_c(\mu_q) = [a m_c(a\mu_q)] / a(\mu_q)$; multiplicative mass renormalization $Z_m$ discussed separately below). Define the two expansion variables:
 $$x \equiv \left[\frac{\mu_q}{\pi T_c(\mu_q)}\right]^2, \qquad y \equiv \left[\frac{\mu_q}{\pi T_c(0)}\right]^2,$$
-and the dimensionless coefficients
-$$f_1 \equiv \frac{\pi^2}{N_t^2} \frac{c_1'}{a m_0^c}, \qquad f_2 \equiv \frac{\pi^4}{N_t^4} \frac{c_2'}{a m_0^c}, \qquad t_1 \equiv \frac{1}{T_c(0)} \left.\frac{dT_c}{dx}\right|_0, \qquad t_2 \equiv \frac{1}{2 T_c(0)} \left.\frac{d^2 T_c}{dx^2}\right|_0.$$
+the dimensionless lattice-mass coefficients $f_1 \equiv \frac{\pi^2}{N_t^2} \frac{c_1'}{a m_0^c}$ and $f_2 \equiv \frac{\pi^4}{N_t^4} \frac{c_2'}{a m_0^c}$, and the temperature-series coefficients in both variables:
+$$t_1 \equiv \frac{1}{T_c(0)} \left.\frac{dT_c}{dx}\right|_0 = \frac{1}{T_c(0)} \left.\frac{dT_c}{dy}\right|_0, \qquad t_2^{(x)} \equiv \frac{1}{2 T_c(0)} \left.\frac{d^2 T_c}{dx^2}\right|_0, \qquad t_2^{(y)} \equiv \frac{1}{2 T_c(0)} \left.\frac{d^2 T_c}{dy^2}\right|_0 = t_2^{(x)} - 2 t_1^2.$$
 
 **Statement.**
 1. **Implicit differentiation of $B_4 = B_4^c$** (assuming $b_{10} \neq 0$) yields:
    $$c_1' = -\frac{b_{01}}{b_{10}}, \qquad c_2' = -\frac{1}{b_{10}}\bigl(b_{02} + b_{11} c_1' + b_{20} {c_1'}^2\bigr),$$
    $$c_3' = -\frac{1}{b_{10}}\bigl(b_{03} + b_{11} c_2' + b_{12} c_1' + b_{21} {c_1'}^2 + 2 b_{20} c_1' c_2' + b_{30} {c_1'}^3\bigr).$$
-2. **Exact conversion to the PC-2009 / `arXiv:1005.4814` variable $x = [\mu_q/(\pi T_c(\mu_q))]^2$:**
-   $$\frac{m_c(\mu_q)}{m_c(0)} = 1 + c_2 x + c_4 x^2 + O(x^3), \qquad c_2 = f_1 + t_1, \qquad c_4 = f_2 \mathbf{+} f_1 t_1 + t_2.$$
-   Note that `arXiv:0808.1096` (Sec. 2, source label `conv2`) and `arXiv:0811.3858` (Sec. 2, source label `conv2`) print $f_2 \mathbf{-} f_1 t_1 + t_2$ (a sign error on the cross term $f_1 t_1$).
-3. **Exact conversion to the fixed-$T_c(0)$ variable $y = [\mu_q/(\pi T_c(0))]^2$:**
-   $$\frac{m_c(\mu_q)}{m_c(0)} = 1 + \tilde c_2 y + \tilde c_4 y^2 + O(y^3), \qquad \tilde c_2 = f_1 + t_1, \qquad \tilde c_4 = f_2 - f_1 t_1 - 2 t_1^2 + t_2.$$
+2. **Exact conversion in the $x = [\mu_q/(\pi T_c(\mu_q))]^2$ variable (used in PC-2009 / `arXiv:1005.4814`):**
+   $$\frac{m_c(\mu_q)}{m_c(0)} = 1 + c_2 x + c_4 x^2 + O(x^3), \qquad c_2 = f_1 + t_1, \qquad c_4 = f_2 \mathbf{+} f_1 t_1 + t_2^{(x)}.$$
+3. **Exact conversion in the fixed-$T_c(0)$ variable $y = [\mu_q/(\pi T_c(0))]^2$:**
+   $$\frac{m_c(\mu_q)}{m_c(0)} = 1 + \tilde c_2 y + \tilde c_4 y^2 + O(y^3), \qquad \tilde c_2 = f_1 + t_1, \qquad \tilde c_4 = f_2 - f_1 t_1 - 2 t_1^2 + t_2^{(x)} = f_2 \mathbf{-} f_1 t_1 + t_2^{(y)}.$$
+   **Conditional status of the `arXiv:0808.1096` / `arXiv:0811.3858` `conv2` sign claim:**
+   - **If** the expansion variable is $x = [\mu/(\pi T_c(\mu))]^2$ and the temperature derivatives in `conv2` are $x$-derivatives (as indicated by the source text, detailed below), then `conv2`'s printed minus sign $f_2 - f_1 t_1 + t_2^{(x)}$ is wrong (the exact cross term is $+f_1 t_1$, shifting `c_4` by $+2 f_1 t_1 = +4.14$) and the Sec. 5 remark that the second term is "guaranteed to be negative too" has the wrong sign when $f_1 < 0, t_1 < 0$.
+   - **If instead** the expansion variable is fixed-$T_c(0)$ $y = [\mu/(\pi T_c(0))]^2$ **and** $t_1, t_2$ in `conv2` are taken as $y$-derivatives ($t_2 = t_2^{(y)} = t_2^{(x)} - 2 t_1^2$), then the printed formula $\tilde c_4 = f_2 - f_1 t_1 + t_2^{(y)}$ **is exact**, and its cross term $-f_1 t_1$ **is** guaranteed negative whenever $c_1' < 0$ and $dT_c/dy < 0$.
 4. **Convention conversion factors:**
    - Relative to $(\mu_q / T_c)^2$ (used in `arXiv:2111.03590`, Sec. 4.2, Eq. `eq:m_cont`): $c_2^{(\mu_q/T)} = c_2 / \pi^2$, $c_4^{(\mu_q/T)} = c_4 / \pi^4$.
    - Relative to $[\mu_B / (\pi T_c)]^2$ ($\mu_B = 3\mu_q$): $c_2^{(B)} = c_2 / 9$, $c_4^{(B)} = c_4 / 81$.
@@ -145,19 +147,25 @@ $$f_1 \equiv \frac{\pi^2}{N_t^2} \frac{c_1'}{a m_0^c}, \qquad f_2 \equiv \frac{\
 2. Since $a(\mu_q)\mu_q = \mu_q / [N_t T_c(\mu_q)] = (\pi / N_t)\sqrt{x}$, we have $(a\mu_q)^2 = (\pi^2 / N_t^2) x$ **identically**. Therefore
    $$\frac{a m_c(a\mu_q)}{a m_0^c} = 1 + f_1 x + f_2 x^2 + O(x^3).$$
    Moreover, $m_c(\mu_q) = [a m_c(a\mu_q)] / a(\mu_q) = N_t T_c(\mu_q)\,[a m_c(a\mu_q)]$, so
-   $$\frac{m_c(\mu_q)}{m_c(0)} = \frac{a m_c(a\mu_q)}{a m_0^c} \cdot \frac{T_c(\mu_q)}{T_c(0)} = (1 + f_1 x + f_2 x^2 + O(x^3))(1 + t_1 x + t_2 x^2 + O(x^3)) = 1 + (f_1 + t_1) x + (f_2 + f_1 t_1 + t_2) x^2 + O(x^3).$$
+   $$\frac{m_c(\mu_q)}{m_c(0)} = \frac{a m_c(a\mu_q)}{a m_0^c} \cdot \frac{T_c(\mu_q)}{T_c(0)} = (1 + f_1 x + f_2 x^2 + O(x^3))(1 + t_1 x + t_2^{(x)} x^2 + O(x^3)) = 1 + (f_1 + t_1) x + (f_2 + f_1 t_1 + t_2^{(x)}) x^2 + O(x^3).$$
 
-3. Since $x = y [T_c(0)/T_c(\mu_q)]^2 = y (1 + t_1 y + O(y^2))^{-2} = y(1 - 2 t_1 y + O(y^2))$, substituting into Part 2 gives
-   $$1 + (f_1 + t_1)(y - 2 t_1 y^2) + (f_2 + f_1 t_1 + t_2) y^2 + O(y^3) = 1 + (f_1 + t_1) y + (f_2 - f_1 t_1 - 2 t_1^2 + t_2) y^2 + O(y^3).$$
+3. Since $x = y [T_c(0)/T_c(\mu_q)]^2 = y (1 + t_1 y + O(y^2))^{-2} = y(1 - 2 t_1 y + O(y^2))$, substituting into $T_c(\mu_q)/T_c(0)$ gives $1 + t_1 y + (t_2^{(x)} - 2 t_1^2) y^2 + O(y^3)$, hence $t_2^{(y)} = t_2^{(x)} - 2 t_1^2$. Substituting into Part 2 gives
+   $$1 + (f_1 + t_1)(y - 2 t_1 y^2) + (f_2 + f_1 t_1 + t_2^{(x)}) y^2 + O(y^3) = 1 + (f_1 + t_1) y + (f_2 - f_1 t_1 - 2 t_1^2 + t_2^{(x)}) y^2 + O(y^3) = 1 + (f_1 + t_1) y + (f_2 - f_1 t_1 + t_2^{(y)}) y^2 + O(y^3).$$
 
 4. Rescaling $x \mapsto \pi^{-2} (\mu_q/T_c)^2$ or $x \mapsto 9^{-1} [\mu_B/(\pi T_c)]^2$ immediately yields the conversion factors. $\blacksquare$
 
+**Primary-source evidence on $x$ vs $y$ in `arXiv:0808.1096` (`mu4_Ph.tex`) and `arXiv:0811.3858` (`skeleton.tex`):**
+1. *Direct $(a\mu)^2$-fit prescription:* In `arXiv:0808.1096` Sec. 5 (`mu4_Ph.tex`, lines 721–725), the authors state explicitly: *"For the continuum conversion, Eq. (`conv2`), we need the change of temperature at the critical point with $\mu$. This is most conveniently extracted by evaluating the pseudo-critical couplings at the critical points, fitting as a series in $(a\mu)^2$ and converting to temperatures by the two-loop beta-function."* Because $(a\mu)^2 = (\pi^2 / N_t^2)[\mu/(\pi T_c(\mu))]^2 = (\pi^2 / N_t^2) x$ **identically**, converting a fit of $\beta_c$ in $(a\mu)^2$ directly via $T_c(\mu) = [N_t a(\beta_c)]^{-1}$ produces the Taylor series in $x$ (giving $t_2^{(x)}$), **not** in $y$ — obtaining $t_2^{(y)} = t_2^{(x)} - 2 t_1^2$ requires an extra variable-inversion step that neither paper writes or mentions.
+2. *Notation in `conv2` and Eq. (`mc`):* In both `arXiv:0808.1096` (`mu4_Ph.tex` lines 252, 353–361, 730) and `arXiv:0811.3858` (`skeleton.tex` lines 121, 176–185, 270), the derivative denominator is written `d(\mu/\pi T)^2` and `d[(\mu/\pi T)^2]^2` (and Eq. (`mc`) writes `(\mu/\pi T_c)^{2k}`), contrasting with the explicit zero-density label `T_c(m_0^c, 0)` written in the prefactor of the very same equations.
+3. *Remaining ambiguity:* Neither paper prints the derivation of `conv2`, writes $T_c(\mu)$ explicitly inside the denominator of `d/d(\mu/\pi T)^2`, or states the numerical values of $t_1, t_2$ separately. Therefore, our claim that `conv2` carries a minus-sign error (and that its Sec. 5 "guaranteed to be negative too" remark reverses the cross-term sign) is stated **conditionally** on interpreting the variable as $x = [\mu/(\pi T_c(\mu))]^2$ with $x$-derivatives (as the $(a\mu)^2$-fit procedure directly gives). Under the alternative fixed-$T_c(0)$ convention $y = [\mu/(\pi T_c(0))]^2$ with $y$-derivatives, the printed formula $f_2 - f_1 t_1 + t_2^{(y)}$ is exact and its cross term is indeed negative for $f_1 < 0, t_1 < 0$.
+
 **Numerical check & renormalization caveat:**
 Using the published $N_t = 4$ unimproved staggered inputs of `arXiv:0808.1096` (Table `B4table` row 5 for $\beta_c$ and Table `B4table2` row 2 for $B_4$ with $b_{03}$ released, $am_0^c = 0.0259$, $b_{01} = 1.6$) together with the two-loop $SU(3)$, $N_f = 3$ beta function ($\beta_0 = 9/(16\pi^2)$, $\beta_1 = 64/(16\pi^2)^2$, $d\ln T / d\beta = 1/(12\beta_0) - \beta_1/(2\beta_0^2 \beta)$ at $\beta_0^c = 5.1354$):
-- $c_2 = f_1 + t_1 = -2.557 - 0.810 = -3.367$ (published: $-3.3(3)$).
-- $c_4$ with the **published minus sign** ($f_2 - f_1 t_1 + t_2$): $-48.46$ (published: $-47(20)$).
-- $c_4$ with the **corrected plus sign** ($f_2 + f_1 t_1 + t_2$): $-44.32$ (shift $+2 f_1 t_1 = +4.14 \approx 0.21\sigma$ of the published $\pm 20$ error bar).
-- Thus the sign error does **not** overturn $c_4 < 0$ on coarse $N_t = 4$ staggered lattices, though it reverses the sign claim in `arXiv:0808.1096` Sec. 5 that the cross-term contribution is "guaranteed to be negative too" (for $f_1 < 0, t_1 < 0$, the true cross term $+f_1 t_1$ is strictly positive).
+- $f_1 = -2.557$, $f_2 = -43.964$, $t_1 = -0.810$, $t_2^{(x)} = -2.422$, $t_2^{(y)} = t_2^{(x)} - 2 t_1^2 = -3.733$.
+- $c_2 = f_1 + t_1 = -3.367$ (published: $-3.3(3)$).
+- **In $x = [\mu/(\pi T_c(\mu))]^2$:** exact $c_4^{(x)} = f_2 + f_1 t_1 + t_2^{(x)} = -44.32$, vs. $f_2 - f_1 t_1 + t_2^{(x)} = -48.46$ (shift $+2 f_1 t_1 = +4.14 \approx 0.21\sigma$ of the published $\pm 20$ error bar; positive cross term $+f_1 t_1 = +2.07$).
+- **In $y = [\mu/(\pi T_c(0))]^2$:** exact $\tilde c_4 = f_2 - f_1 t_1 + t_2^{(y)} = -49.77$ (matching the printed `conv2` expression when $t_2 = t_2^{(y)}$; negative cross term $-f_1 t_1 = -2.07$).
+- In **all** three evaluations (`-44.32`, `-48.46`, `-49.77`), the coarse $N_t = 4$ value lies well inside the published $-47(20)$, so the qualitative coarse-$N_t = 4$ sign $c_4 < 0$ is unchanged.
 - **Important QCD caveat:** For a *renormalized* mass $m_R(\mu_q) = Z_m(g^2(a(\mu_q)); \mu_R) \, m_{\rm bare}(\mu_q)$ at fixed renormalization scale $\mu_R$, an additional factor $Z_m(g^2(a(\mu_q)))/Z_m(g^2(a(0))) = 1 + \frac{\gamma_0}{b_0} \ln[g^2(a(\mu_q))/g^2(a(0))] + \cdots$ multiplies $f(x)g(x)$ and contributes to both $c_2$ and $c_4$ (this factor is absent from the bare-mass conversion of `arXiv:0808.1096`). Furthermore, two-loop perturbative scaling at $N_t = 4$ ($a \sim 0.3\text{ fm}$) is not quantitatively reliable, as `arXiv:0808.1096` itself states.
 
 ---
@@ -274,8 +282,9 @@ Finite-volume $V = 512$ quadratic fit ($|x_{\min}| = 0.25$): $c_2 = -1.8189$, $c
 | Quantity / Source | Discretization & Parameters | Value in PC-2009 convention $[\mu_q/(\pi T_c)]^{2k}$ | Notes |
 |---|---|---|---|
 | `arXiv:0808.1096` (Sec. 5); `arXiv:1005.4814` (`eq:c24`) | $N_f=3$ unimproved staggered, $N_t=4$ ($a \sim 0.3$ fm) | $c_2 = -3.3(3)$, $c_4 = -47(20)$ | Published coarse benchmark |
-| Theorem 3 re-evaluation (`B4table` r5 + `B4table2` r2, 2-loop $\beta$) | Same inputs, published minus cross term | $c_2 = -3.367$, $c_4 = -48.46$ | Reproduces published range |
-| Theorem 3 corrected (`+f_1 t_1`, 2-loop $\beta$) | Same inputs, exact product rule | $c_2 = -3.367$, $c_4 = -44.32$ | Shift $+2 f_1 t_1 = +4.14$ ($0.21\sigma$) |
+| Theorem 3 re-evaluation (`B4table` r5 + `B4table2` r2, 2-loop $\beta$) | Same inputs, $x$-variable minus cross term | $c_2 = -3.367$, $c_4 = -48.46$ | Reproduces published range |
+| Theorem 3 exact $x$-variable (`+f_1 t_1`, 2-loop $\beta$) | Same inputs, exact product rule in $x$ | $c_2 = -3.367$, $c_4 = -44.32$ | Shift $+2 f_1 t_1 = +4.14$ ($0.21\sigma$) |
+| Theorem 3 exact $y$-variable (`-f_1 t_1 + t_2^{(y)}`, 2-loop $\beta$) | Same inputs, fixed $T_c(0)$ ($t_2^{(y)} = t_2^{(x)} - 2t_1^2$) | $\tilde c_2 = -3.367$, $\tilde c_4 = -49.77$ | Matches printed `conv2` formula |
 | `arXiv:2107.12739` (`tab:mfit`) vs `arXiv:2512.15418` (`am-nf-fit-coeffs-table`) | Unimproved staggered, $N_\tau = 4 \to 6 \to 8$ | $N_f^{\rm tric}(\mu=0)=1.719(24), 2.23(8), \text{--}$; at $\mu_i=0.27\pi T$: $1.54(15), 2.61(17), 3.2(5)$ | Sign reversal from $N_\tau=4$ to $N_\tau=6,8$; first-order region vanishes toward continuum |
 | `arXiv:2111.03590` Sec. 4.2 | Convention note | $(\mu_q/T_c)^2$: divide $c_2$ by $\pi^2$, $c_4$ by $\pi^4$ | Prose typo `$c_1 < 1$` means `$c_1 < 0$` |
 
@@ -286,4 +295,5 @@ Finite-volume $V = 512$ quadratic fit ($|x_{\min}| = 0.25$): $c_2 = -1.8189$, $c
 1. **No continuum QCD determination:** Zero gauge ensembles, zero fermion determinants, no $U(3)_L \times U(3)_R$ matrix order parameter $\Phi$, no spatial fluctuations ($d=0$ instead of $d=3$ finite-$T$ EFT), no quark-mass matching, no Roberge-Weiss center transition, and no continuum or chiral extrapolation enter either `archive/solve.cpp` or `solve_fixed.cpp`.
 2. **Open status unchanged:** Whether continuum $N_f = 3$ QCD has $m_c(0) > 0$, the continuum values of $(c_2, c_4)$, and whether a first-order region opens at small real $\mu_q$ if $m_c(0) = 0$ remain **open** (`arXiv:2111.03590` Sec. 4.2; `arXiv:2107.12739`; `arXiv:2512.15418`).
 3. **Literature metadata accuracy:** `arXiv:2401.06130` (Pisarski & Rennecke 2024, *"The chiral phase transition and the axial anomaly"*) is an effective-Lagrangian/axial-anomaly study citing FRG (`Fejos:2022mso`) and conformal bootstrap (`Kousvos:2022ewl`), not itself an FRG computation. `arXiv:2111.03590` Sec. 4.2 contains a prose typo `$c_1 < 1$` meaning `$c_1 < 0$` and expands in $(\mu/T)^2$ rather than $[\mu/(\pi T)]^2$.
-4. **Scope of the `arXiv:0808.1096` cross-term audit:** Our re-evaluation uses the central values of the published tables and the two-loop beta function solely to quantify the algebraic sign difference $+2 f_1 t_1 \approx +4.14$; it does not re-analyze raw lattice configurations or propagate the unquoted covariance matrix.
+4. **Scope of the `arXiv:0808.1096` cross-term audit:** Our re-evaluation uses the central values of the published tables and the two-loop beta function solely to quantify the algebraic difference between the $x$-variable ($c_4^{(x)} = f_2 + f_1 t_1 + t_2^{(x)} = -44.32$ vs. $-48.46$, $\Delta = +2 f_1 t_1 = +4.14$) and fixed-$T_c(0)$ $y$-variable ($\tilde c_4 = f_2 - f_1 t_1 + t_2^{(y)} = -49.77$, where the printed `conv2` formula is exact); it does not re-analyze raw lattice configurations or propagate the unquoted covariance matrix.
+5. **Novelty boundary relative to `arXiv:hep-ph/0210284`:** The $c = 0$ critical endpoint (Theorem 1(2)) is a known result of Hatta & Ikeda (*Phys. Rev. D* **67**, 014028 (2003), `arXiv:hep-ph/0210284`, Eqs. (13)–(15), label `sol`), and Theorem 1(3)–(4) follow from it by direct substitution. New analytical content in Theorem 1–2 consists of the $c > 0$ cubic parametric cusp surface and uniqueness proof, global strict convexity $U''(z) \ge 0$ for all $c \ge 0$, small-$c$ anomaly restoration asymptotics at $b > 0$, 0D kurtosis/tail bounds, and the 4-shard archive audit.

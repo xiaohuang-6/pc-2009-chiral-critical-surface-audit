@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic standalone verifier & 14-test tamper suite for PC-2009 (partial result)."""
+"""Deterministic standalone verifier & 15-test tamper suite for PC-2009 (partial result)."""
 import copy
 import fractions
 import gzip
@@ -223,6 +223,10 @@ def verify_theorem3_and_lit(lit):
         raise AssertionError("c4_x_paper_minus_sign mismatch")
     if abs(row0["c4_cross_term_correction_plus_2f1t1"] - 2.0 * ff1 * tt1) > 1e-12:
         raise AssertionError("2*f1*t1 mismatch")
+    # Verify fixed-Tc(0) y-variable equivalence: t2_y = t2_x - 2*t1^2 => f2 - f1*t1 + t2_y == c4_y_fixed_Tc0
+    tt2_y = tt2 - 2.0 * tt1 * tt1
+    if abs(row0["c4_y_fixed_Tc0"] - (ff2 - ff1 * tt1 + tt2_y)) > 1e-12:
+        raise AssertionError("c4_y_fixed_Tc0 t2_y equivalence mismatch")
     # Check convention factor pi^2, pi^4
     if abs(row0["c2_mu_over_T"] - row0["c2_x"] / (math.pi**2)) > 1e-12:
         raise AssertionError("mu/T c2 convention factor mismatch")
@@ -427,6 +431,12 @@ def run_tamper_tests(repo_man, arch_man, sc, cc, audit, cq, lit, summary, arch_s
         verify_summary(s, audit, lit)
     results.append(expect_fail("T14_solves_full_qcd_flag_tamper", t14))
 
+    def t15():
+        l = copy.deepcopy(lit)
+        l["continuum_conversion_sign_audit"]["re_evaluations"][0]["c4_y_fixed_Tc0"] += 2.0
+        verify_theorem3_and_lit(l)
+    results.append(expect_fail("T15_thm3_y_variable_t2y_tamper", t15))
+
     return results
 
 
@@ -465,6 +475,7 @@ def main():
     print(f"0808.1096_Table2_row2_c2: {r0['c2_x']:.6f}")
     print(f"0808.1096_Table2_row2_c4_exact: {r0['c4_x_exact']:.6f}")
     print(f"0808.1096_Table2_row2_c4_paper_minus: {r0['c4_x_paper_minus_sign']:.6f}")
+    print(f"0808.1096_Table2_row2_c4_y_exact: {r0['c4_y_fixed_Tc0']:.6f}")
     print(f"0808.1096_cross_term_delta_plus_2f1t1: {r0['c4_cross_term_correction_plus_2f1t1']:.6f}")
     caseA = [x for x in cc["cases"] if x["name"] == "caseA_c0_B40D"][0]
     v_last = [v for v in caseA["volumes"] if v["V"] == 4096.0][0]

@@ -12,7 +12,8 @@
     "note_notation_switch": "In arXiv:0808.1096 Eq. (2), coefficients of [mu/(pi T_c)]^{2k} are called c_k (so c_1, c_2), whereas the Conclusions equation labels them c_2, c_4 (matching PC-002009 and arXiv:1005.4814)."
   },
   "continuum_conversion_sign_audit": {
-    "finding": "arXiv:0808.1096 Eq. (conv2) and arXiv:0811.3858 Eq. (conv2) print a MINUS sign before the cross term (pi^2/N_t^2)(c_1'/am_0^c) * (1/T_c)(dT_c/dx). Since m_c(mu) = (a*m_c) / a = N_t T_c(mu) (a*m_c), the product m_c(mu)/m_c(0) = f(x)*g(x) has a PLUS cross term +f_1*t_1 in x = [mu/(pi T_c(mu))]^2.",
+    "finding": "Conditional on expansion variable x = [mu/(pi T_c(mu))]^2 with t_1, t_2 as x-derivatives (indicated by arXiv:0808.1096 Sec. 5 fitting beta_c in (a mu)^2 = (pi^2/N_t^2) x and converting via the 2-loop beta function, and by the notation d/d(mu/pi T)^2 vs T_c(m_0^c, 0)), arXiv:0808.1096 Eq. (conv2) and arXiv:0811.3858 Eq. (conv2) carry a MINUS sign instead of PLUS before the cross term f_1*t_1, and Sec. 5's 'guaranteed to be negative too' remark reverses the cross-term sign when f_1<0, t_1<0. Conversely, if the expansion variable is fixed-T_c(0) y = [mu/(pi T_c(0))]^2 with t_1, t_2 as y-derivatives (t_2^{(y)} = t_2^{(x)} - 2 t_1^2), the printed formula f_2 - f_1*t_1 + t_2^{(y)} is exact and its cross term is negative for f_1<0, t_1<0. Neither paper writes T_c(mu) explicitly in d/d(mu/pi T)^2 or prints the derivation of conv2.",
+    "hep_ph_0210284_note": "Hatta & Ikeda (2003), Phys. Rev. D 67, 014028, arXiv:hep-ph/0210284v2, Eqs. (13)-(15) (LaTeX source label sol, derived from gl), already derive the c=0 sextic critical endpoint (h_CEP = (6/25)*sqrt(3/10)*|b|^(5/2)). That c=0 case and consequences obtained by direct substitution are presented as known; new analytical content is the c>0 extension, uniqueness proof, global convexity factorization, and b>0, c->0+ anomaly asymptotics.",
     "hep_lat_0607017_note": "arXiv:hep-lat/0607017 Eq. (der2) omits the 1/2! factor and the b_{20}*(c_1')^2 term in c_2' (both fixed in arXiv:0808.1096 Eq. (der2)).",
     "arXiv_2111_03590_note": "arXiv:2111.03590 Sec. 4.2 Eq. (eq:m_cont) expands in (mu/T)^2 (factor pi^2 relative to PC-002009 at O(mu^2)) and has a prose typo 'c_1 < 1' meaning 'c_1 < 0'.",
     "arXiv_2401_06130_note": "Founding settled[1] summarizes arXiv:2401.06130 as an FRG analysis; opening the e-print shows it is Pisarski & Rennecke (2024), 'The chiral phase transition and the axial anomaly', an effective-Lagrangian/anomaly analysis citing FRG (Fejos 2022) and conformal bootstrap (Kousvos & Stergiou 2022).",
@@ -154,7 +155,7 @@
         "c4_muB_over_piT": -0.4956262530585264
       }
     ],
-    "qualitative_impact": "Corrected cross-term shifts c_4 by +4.14 (from -48.46 to -44.32 on Table 2 row 2), ~0.21 sigma inside the published +/-20 uncertainty; coarse Nt=4 staggered conclusion c_4 < 0 is unchanged. Additionally, bare-to-renormalized matching Z_m(g(a(mu)))/Z_m(g(a(0))) enters at higher order and is omitted in the bare conversion.",
+    "qualitative_impact": "In x = [mu/(pi T_c(mu))]^2, exact +f_1*t_1 shifts c_4 by +4.14 (from -48.46 to -44.32 on Table 2 row 2, ~0.21 sigma inside +/-20). In fixed-T_c(0) y = [mu/(pi T_c(0))]^2 with t_2^{(y)} = t_2^{(x)} - 2*t_1^2, printed conv2 is exact and yields -49.77. Coarse Nt=4 staggered conclusion c_4 < 0 is unchanged in all cases. Additionally, bare-to-renormalized matching Z_m(g(a(mu)))/Z_m(g(a(0))) enters at higher order and is omitted in the bare conversion.",
     "exact_source_labels": {
       "0808.1096_der2": "Sec. 2, source label der2 (corrects hep-lat/0607017)",
       "0808.1096_conv2": "Sec. 2, source label conv2 (minus sign on cross term)",
@@ -206,6 +207,7 @@
     "https://arxiv.org/abs/2401.06130",
     "https://arxiv.org/abs/0808.1096",
     "https://arxiv.org/abs/0811.3858",
-    "https://arxiv.org/abs/hep-lat/0607017"
+    "https://arxiv.org/abs/hep-lat/0607017",
+    "https://arxiv.org/abs/hep-ph/0210284"
   ]
 }

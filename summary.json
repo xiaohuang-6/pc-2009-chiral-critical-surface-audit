@@ -1,7 +1,7 @@
 {
   "pc": "PC-002009",
   "short_id": "PC-2009",
-  "title": "Partial result: Exact 0D sextic/cubic Landau critical-surface theorems, 4-shard PC-2009 archive audit, repaired solver, and arXiv:0808.1096 cross-term sign audit",
+  "title": "Partial result: sextic/cubic Landau theorems (c>0 extension beyond hep-ph/0210284), 4-shard PC-2009 archive audit, repaired solver, and conditional arXiv:0808.1096 sign audit",
   "claim": "partial result",
   "solves_full_qcd_problem": false,
   "archive_total_rows": 1048576,
@@ -25,7 +25,8 @@
   "re_eval_0808_1096_Table2_row2_c4_exact": -44.31583283851068,
   "re_eval_0808_1096_Table2_row2_c4_paper_minus": -48.45722147285489,
   "c4_cross_term_correction_Table2_row2": 4.141388634344213,
-  "tamper_tests_count": 14,
+  "re_eval_0808_1096_Table2_row2_c4_y_exact": -49.76831765611468,
+  "tamper_tests_count": 15,
   "sources_opened": [
     "https://arxiv.org/abs/1005.4814",
     "https://arxiv.org/abs/2512.15418",
@@ -34,6 +35,7 @@
     "https://arxiv.org/abs/2401.06130",
     "https://arxiv.org/abs/0808.1096",
     "https://arxiv.org/abs/0811.3858",
-    "https://arxiv.org/abs/hep-lat/0607017"
+    "https://arxiv.org/abs/hep-lat/0607017",
+    "https://arxiv.org/abs/hep-ph/0210284"
   ]
 }
